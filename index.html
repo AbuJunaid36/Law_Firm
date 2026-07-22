@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashford &amp; Vale — Attorneys at Law</title>
+<meta name="description" content="Ashford & Vale, a private legal practice for those who cannot afford to be wrong.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= GRAIN / NOISE OVERLAY ================= -->
+<canvas id="grain"></canvas>
+
+<!-- ================= CUSTOM CURSOR ================= -->
+<div class="cursor" id="cursor">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+</div>
+
+<!-- ================= PRELOADER ================= -->
+<div class="preloader" id="preloader">
+  <div class="preloader-mark">A&amp;V</div>
+  <div class="preloader-bar"><span></span></div>
+</div>
+
+<!-- ================= PARTICLE CANVAS ================= -->
+<canvas id="particles"></canvas>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#hero" class="logo" data-cursor="link">
+      <span class="logo-mark">A&amp;V</span>
+      <span class="logo-text">Ashford <em>&amp;</em> Vale</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="#practice" data-cursor="link">Practice Areas</a>
+      <a href="#attorneys" data-cursor="link">Attorneys</a>
+      <a href="#results" data-cursor="link">Cases</a>
+      <a href="#insights" data-cursor="link">Insights</a>
+      <a href="#who" data-cursor="link">About</a>
+      <a href="#contact" data-cursor="link">Contact</a>
+    </nav>
+
+    <a href="#contact" class="btn btn-gold btn-small" data-cursor="cta">
+      <span>Request Consultation</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="#practice">Practice Areas</a>
+    <a href="#attorneys">Attorneys</a>
+    <a href="#results">Cases</a>
+    <a href="#insights">Insights</a>
+    <a href="#who">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<main id="smooth-content">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-smoke"></div>
+      <div class="hero-rays"></div>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="hero-type" aria-hidden="true">
+      <span class="hero-type-line" data-speed="0.4">JUSTICE</span>
+      <span class="hero-type-line" data-speed="0.7">INTEGRITY</span>
+      <span class="hero-type-line" data-speed="0.5">EXCELLENCE</span>
+    </div>
+
+    <div class="hero-gavel-stage">
+      <div class="gavel" id="gavel">
+        <svg viewBox="0 0 400 400" class="gavel-svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3DFB0"/>
+              <stop offset="45%" stop-color="#C7A76A"/>
+              <stop offset="100%" stop-color="#8A6C3B"/>
+            </linearGradient>
+            <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4a2f1c"/>
+              <stop offset="50%" stop-color="#7a4d29"/>
+              <stop offset="100%" stop-color="#2e1c10"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#C7A76A" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#C7A76A" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="200" cy="210" rx="170" ry="170" fill="url(#glow)"/>
+          <rect x="188" y="70" width="24" height="180" rx="12" fill="url(#woodGrad)" transform="rotate(-40 200 160)"/>
+          <rect x="110" y="150" width="180" height="70" rx="14" fill="url(#goldGrad)" transform="rotate(-40 200 185)"/>
+          <rect x="110" y="150" width="180" height="14" rx="7" fill="#F3E4BC" opacity="0.6" transform="rotate(-40 200 185)"/>
+          <rect x="140" y="300" width="140" height="26" rx="6" fill="url(#woodGrad)"/>
+          <rect x="140" y="300" width="140" height="6" rx="3" fill="#a9773f" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <h1 class="hero-headline">
+        <span class="line">Defending Justice.</span>
+        <span class="line">Building <em>Trust</em>.</span>
+      </h1>
+      <p class="hero-sub">A private legal practice for individuals and institutions who cannot afford to be wrong — counsel measured in outcomes, not hours.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold" data-cursor="cta"><span>Request Consultation</span></a>
+        <a href="#practice" class="btn btn-outline" data-cursor="link"><span>Our Practice</span></a>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span></span>
+      <p>Scroll</p>
+    </div>
+  </section>
+
+  <!-- ================= WHO WE ARE ================= -->
+  <section class="who" id="who">
+    <div class="who-inner">
+      <div class="who-text">
+        <p class="eyebrow">Est. 1994 — Manhattan &amp; London</p>
+        <h2 class="reveal-heading">A quiet authority, <em>built over three decades.</em></h2>
+        <p class="who-desc">Ashford &amp; Vale was founded on a single conviction: that the finest legal counsel should feel less like a transaction and more like a trust. Today our chambers advise founders, estates, and institutions across four continents, guided by the same discretion and rigor as our first case.</p>
+        <a href="#attorneys" class="btn btn-outline" data-cursor="link"><span>Meet the Attorneys</span></a>
+      </div>
+      <div class="who-visual">
+        <div class="who-image-mask">
+          <div class="who-image"></div>
+          <div class="gavel-silhouette"></div>
+        </div>
+        <div class="who-frame"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRACTICE AREAS ================= -->
+  <section class="practice" id="practice">
+    <div class="section-head">
+      <p class="eyebrow">What We Practice</p>
+      <h2 class="reveal-heading">Counsel across every <em>threshold of consequence.</em></h2>
+    </div>
+
+    <div class="practice-grid">
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">⚖</div>
+        <h3>Corporate Law</h3>
+        <p>Governance, M&amp;A, and capital structuring for enterprises that move markets.</p>
+      </article>
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">🛡</div>
+        <h3>Criminal Defense</h3>
+        <p>Discreet, aggressive representation when reputation and liberty are at stake.</p>
+      </article>
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">✦</div>
+        <h3>Family Law</h3>
+        <p>Navigating separation, custody, and legacy with dignity and precision.</p>
+      </article>
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">◆</div>
+        <h3>Civil Litigation</h3>
+        <p>Trial-tested advocacy for disputes that demand an uncompromising standard.</p>
+      </article>
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">🏛</div>
+        <h3>Business Law</h3>
+        <p>Contracts, compliance, and counsel that protects what you have built.</p>
+      </article>
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">⌂</div>
+        <h3>Real Estate</h3>
+        <p>Acquisitions and development counsel for landmark holdings worldwide.</p>
+      </article>
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">✈</div>
+        <h3>Immigration</h3>
+        <p>Guiding individuals and families through complex cross-border matters.</p>
+      </article>
+      <article class="practice-card" data-cursor="link">
+        <div class="card-icon">⚙</div>
+        <h3>Employment Law</h3>
+        <p>Protecting executives and enterprises through every stage of employment.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ATTORNEYS (HORIZONTAL) ================= -->
+  <section class="attorneys" id="attorneys">
+    <div class="attorneys-pin">
+      <div class="section-head left">
+        <p class="eyebrow">Our Counsel</p>
+        <h2 class="reveal-heading">Attorneys who <em>argue to win.</em></h2>
+      </div>
+
+      <div class="attorneys-track" id="attorneysTrack">
+        <article class="attorney-card">
+          <div class="attorney-photo ph1"></div>
+          <div class="attorney-meta">
+            <h3>Margaret Ashford</h3>
+            <p class="spec">Corporate &amp; M&amp;A</p>
+            <p class="years">28 Years</p>
+          </div>
+          <a href="#" class="btn btn-line" data-cursor="link"><span>View Profile</span></a>
+        </article>
+        <article class="attorney-card">
+          <div class="attorney-photo ph2"></div>
+          <div class="attorney-meta">
+            <h3>Julian Vale</h3>
+            <p class="spec">Criminal Defense</p>
+            <p class="years">24 Years</p>
+          </div>
+          <a href="#" class="btn btn-line" data-cursor="link"><span>View Profile</span></a>
+        </article>
+        <article class="attorney-card">
+          <div class="attorney-photo ph3"></div>
+          <div class="attorney-meta">
+            <h3>Naomi Okafor</h3>
+            <p class="spec">Civil Litigation</p>
+            <p class="years">19 Years</p>
+          </div>
+          <a href="#" class="btn btn-line" data-cursor="link"><span>View Profile</span></a>
+        </article>
+        <article class="attorney-card">
+          <div class="attorney-photo ph4"></div>
+          <div class="attorney-meta">
+            <h3>Edmund Cole</h3>
+            <p class="spec">Real Estate</p>
+            <p class="years">31 Years</p>
+          </div>
+          <a href="#" class="btn btn-line" data-cursor="link"><span>View Profile</span></a>
+        </article>
+        <article class="attorney-card">
+          <div class="attorney-photo ph5"></div>
+          <div class="attorney-meta">
+            <h3>Isabelle Rey</h3>
+            <p class="spec">Family Law</p>
+            <p class="years">16 Years</p>
+          </div>
+          <a href="#" class="btn btn-line" data-cursor="link"><span>View Profile</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASE RESULTS ================= -->
+  <section class="results" id="results">
+    <div class="results-bg"></div>
+    <div class="section-head center">
+      <p class="eyebrow">Case Results</p>
+      <h2 class="reveal-heading">A record measured in <em>outcomes.</em></h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <h3 class="stat-num" data-target="1200" data-suffix="+">0</h3>
+        <p>Successful Cases</p>
+      </div>
+      <div class="stat">
+        <h3 class="stat-num" data-target="98" data-suffix="%">0</h3>
+        <p>Client Satisfaction</p>
+      </div>
+      <div class="stat">
+        <h3 class="stat-num" data-target="25" data-suffix="+">0</h3>
+        <p>Years of Practice</p>
+      </div>
+      <div class="stat">
+        <h3 class="stat-num" data-target="150" data-suffix="M+" data-prefix="$">0</h3>
+        <p>Recovered for Clients</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE US ================= -->
+  <section class="why" id="why">
+    <div class="section-head">
+      <p class="eyebrow">Why Ashford &amp; Vale</p>
+      <h2 class="reveal-heading">Distinction, in every <em>particular.</em></h2>
+    </div>
+
+    <div class="why-row">
+      <div class="why-visual"><div class="why-image wi1"></div></div>
+      <div class="why-text">
+        <span class="why-index">01</span>
+        <h3>Uncompromising Discretion</h3>
+        <p>Every engagement is held in strict confidence, from intake to resolution — protecting not only your case, but your privacy.</p>
+      </div>
+    </div>
+
+    <div class="why-row reverse">
+      <div class="why-visual"><div class="why-image wi2"></div></div>
+      <div class="why-text">
+        <span class="why-index">02</span>
+        <h3>Trial-Ready Preparation</h3>
+        <p>We prepare every matter as though it will be tried, so that when it settles, it settles decisively in your favor.</p>
+      </div>
+    </div>
+
+    <div class="why-row">
+      <div class="why-visual"><div class="why-image wi3"></div></div>
+      <div class="why-text">
+        <span class="why-index">03</span>
+        <h3>Direct Partner Access</h3>
+        <p>Your matter is led by a senior partner from day one — never delegated, never diluted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-head center">
+      <p class="eyebrow">Client Word</p>
+      <h2 class="reveal-heading">Trusted by those with <em>the most to lose.</em></h2>
+    </div>
+    <div class="testi-grid">
+      <blockquote class="testi-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p>They handled our acquisition with a precision I've never seen matched — calm, exacting, and utterly reliable under pressure.</p>
+        <footer>— Founder, Private Holding Group</footer>
+      </blockquote>
+      <blockquote class="testi-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Ashford &amp; Vale did not simply represent me. They understood what was truly at stake, and fought for it accordingly.</p>
+        <footer>— Client, Civil Litigation</footer>
+      </blockquote>
+      <blockquote class="testi-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Discretion, intelligence, and an unshakable command of the courtroom. I would trust no one else with matters of this weight.</p>
+        <footer>— Managing Director, Family Office</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================= LEGAL INSIGHTS ================= -->
+  <section class="insights" id="insights">
+    <div class="section-head">
+      <p class="eyebrow">Insights</p>
+      <h2 class="reveal-heading">Perspective from <em>the chambers.</em></h2>
+    </div>
+    <div class="insights-grid">
+      <article class="insight-card ins1" data-cursor="link">
+        <div class="insight-media"></div>
+        <div class="insight-meta">
+          <span class="insight-cat">Corporate</span>
+          <span class="insight-date">June 2026</span>
+        </div>
+        <h3>The Quiet Risks Inside Every Term Sheet</h3>
+      </article>
+      <article class="insight-card ins2" data-cursor="link">
+        <div class="insight-media"></div>
+        <div class="insight-meta">
+          <span class="insight-cat">Litigation</span>
+          <span class="insight-date">May 2026</span>
+        </div>
+        <h3>When to Settle, and When to Try the Case</h3>
+      </article>
+      <article class="insight-card ins3" data-cursor="link">
+        <div class="insight-media"></div>
+        <div class="insight-meta">
+          <span class="insight-cat">Estate</span>
+          <span class="insight-date">April 2026</span>
+        </div>
+        <h3>Protecting a Legacy Across Borders</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="timeline" id="timeline">
+    <div class="section-head center">
+      <p class="eyebrow">Our History</p>
+      <h2 class="reveal-heading">Three decades of <em>quiet distinction.</em></h2>
+    </div>
+    <div class="timeline-track">
+      <div class="timeline-line"><span class="timeline-line-fill"></span></div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">1994</span>
+        <p>Ashford &amp; Vale founded in Manhattan with a single office and three attorneys.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">2003</span>
+        <p>Expanded into corporate and civil litigation, doubling chamber size.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">2012</span>
+        <p>Opened a second chambers in London, extending practice across borders.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">2021</span>
+        <p>Surpassed $150M recovered for clients across contentious matters.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">2026</span>
+        <p>Continuing three decades of counsel built on discretion and results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="contact-bg"></div>
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="reveal-heading">Your matter deserves <em>our full attention.</em></h2>
+        <div class="office-info">
+          <div>
+            <h4>Manhattan</h4>
+            <p>120 Chambers Street, New York, NY 10007</p>
+          </div>
+          <div>
+            <h4>London</h4>
+            <p>14 Lincoln's Inn Fields, London WC2A 3ED</p>
+          </div>
+          <div>
+            <h4>Direct Line</h4>
+            <p>+1 (212) 555 0194</p>
+          </div>
+        </div>
+        <div class="contact-map" aria-hidden="true">
+          <div class="map-grid"></div>
+          <div class="map-pin"></div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <input type="text" id="fname" required placeholder=" ">
+            <label for="fname">Full Name</label>
+          </div>
+          <div class="field">
+            <input type="email" id="femail" required placeholder=" ">
+            <label for="femail">Email Address</label>
+          </div>
+        </div>
+        <div class="field">
+          <select id="fmatter" required>
+            <option value="" disabled selected></option>
+            <option>Corporate Law</option>
+            <option>Criminal Defense</option>
+            <option>Family Law</option>
+            <option>Civil Litigation</option>
+            <option>Other</option>
+          </select>
+          <label for="fmatter" class="select-label">Nature of Matter</label>
+        </div>
+        <div class="field">
+          <textarea id="fmessage" rows="4" required placeholder=" "></textarea>
+          <label for="fmessage">Tell us briefly about your case</label>
+        </div>
+        <button type="submit" class="btn btn-gold btn-full" data-cursor="cta">
+          <span>Submit Inquiry</span>
+        </button>
+        <p class="form-note">All inquiries are held in strict confidence.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <span class="logo-mark">A&amp;V</span>
+      <span class="logo-text">Ashford <em>&amp;</em> Vale</span>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <a href="#practice">Practice Areas</a>
+        <a href="#attorneys">Attorneys</a>
+        <a href="#results">Cases</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Practice Areas</h5>
+        <a href="#practice">Corporate Law</a>
+        <a href="#practice">Criminal Defense</a>
+        <a href="#practice">Family Law</a>
+        <a href="#practice">Civil Litigation</a>
+      </div>
+      <div class="footer-col">
+        <h5>Newsletter</h5>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Your email address">
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+        <div class="social-icons">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Twitter">X</a>
+          <a href="#" aria-label="Instagram">ig</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ashford &amp; Vale LLP. All rights reserved.</p>
+    <p>Attorney Advertising. Prior results do not guarantee a similar outcome.</p>
+  </div>
+</footer>
+
+<!-- ================= LIBRARIES ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/split-type@0.3.4"></script>
+
+<script src="main.js"></script>
+</body>
+</html>
